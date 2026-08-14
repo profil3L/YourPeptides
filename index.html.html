@@ -3,44 +3,56 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#F6F5FC">
-<meta name="color-scheme" content="light only">
-<title>Protocol — peptide tracker</title>
+<meta name="theme-color" content="#0A0F1E">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="CyclePilot">
+<meta name="application-name" content="CyclePilot">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAC5UlEQVR42tVWy2oUQRQ991b1ZCZRM4kGX1GDCgYSBBHc6UYUXLjVpeQn/BnxB1wFd65URE1QBF+JDxRJ8BXNRB1Nph9Vx4UzGbszPTOGZOGlm+ZSdJ2659xHSd/gQazbWH+bft1j4wvFpppsNgA2G+AfKJK2br7Z7nYXiLAUwCgAOC+1GCTgNwJABIlLTo7H547LSgiApZ7gxiN7+xmMrOZLNrn+QQMBvHdHR/TL98LkVDA5pQvfkqMjcD5NFMH1iUxA1czOu7EDflsvt5Tc+IidmYdKyx3TAcAUSgNdKGX03We/b0jCGMWCxEnh2h1YTfHD1kDabbp5ohaBAImVCN5naxjpGm5SRGSfLIsCRxAs98lKKCshy30A4AnVXPYbvcIUSuV26S2CxPl9Q9HEGf20FNx8oh8qflc5PnNMP1ak8jOtROb47KSBCAo2Pn8iunTaTr8sTN5H7JA483yOA1uiibMoBubtZzifVYHdiCyCxLmxA9HFUz1XbgS3niIw8AQAo3Z2Tt8vRhdO6bsFfb8II02amPq0E1mcd6PD9v4L8+AViwE8IfKnLFgMzMPX9u6MGx0W55ifqbbhSOsSUwUJElHcZJhA4kHCEyoUtElWm4pI1hyEhAqGd2Bwax2AjdSqVGEEjlz9jS1AbH4NAlBEiR7aU756GYPbmr2BgFEsVb/ee+xezosIc3bvQBFBAVwx+BHWUEVd4dXiCGuuGNS7HfOqGTajvayJyHtWvyxiuScLsByqo4E0JjO7atdc6wrEGFqbARCbNI7DtvOAHYeUgIT3KQAI/B912fXAadlPVCSMGBj0BPg73Y0gclKLoNopgjbLnvKrxoI106/84d1IXKqBv/nodw7Ir1o6sqyZoNifv6iy8N0f2ctdg6hF8B6u8YQx+3tlqRpcn5K/gdfy29u/v8NADozfvb0+7lPxef1QQZy0HMtdAzS6Xt6ka797d7cKElZzlzbmXkSs2/73uynwGwdVbW+eg9P9AAAAAElFTkSuQmCC">
+
+<title>CyclePilot — peptide protocol tracker</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
-  color-scheme:light only;
-  --paper:#F6F5FC;
-  --card:#FFFFFF;
-  --ink:#1F1B36;
-  --muted:#7E7A99;
-  --faint:#A6A2BE;
-  --line:#EAE7F6;
-  --iris:#7B6EF6;
-  --iris-soft:#EEEBFF;
-  --mint:#37CBA0;
-  --mint-soft:#E3F8F1;
-  --apricot:#FF9F5A;
-  --apricot-soft:#FFF0E4;
-  --lilac:#C9BFF5;
-  --blush:#F2708F;
-  --shadow-sm:0 1px 2px rgba(31,27,54,.04), 0 4px 12px rgba(31,27,54,.05);
-  --shadow-md:0 2px 4px rgba(31,27,54,.04), 0 14px 34px rgba(31,27,54,.08);
-  --display:"Bricolage Grotesque","Plus Jakarta Sans",system-ui,sans-serif;
-  --sans:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:dark;
+  /* CyclePilot brand palette — dark */
+  --paper:#0A0F1E;         /* brand ink, the app surface */
+  --card:#131C2E;          /* raised card */
+  --raised:#1B2740;        /* controls sitting on a card */
+  --ink:#EDF1F7;           /* type */
+  --muted:#93A2B5;
+  --faint:#64748B;
+  --line:#22304A;
+  --iris:#00C9A7;          /* teal — primary, lifted for dark */
+  --iris-soft:rgba(0,201,167,.16);
+  --mint:#12C9A9;          /* logged */
+  --mint-soft:rgba(0,201,167,.14);
+  --apricot:#8B72FF;       /* scheduled */
+  --apricot-soft:rgba(122,92,255,.22);
+  --lilac:#22304A;
+  --blush:#FF6B6B;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.30), 0 4px 14px rgba(0,0,0,.28);
+  --shadow-md:0 2px 6px rgba(0,0,0,.34), 0 16px 38px rgba(0,0,0,.40);
+  --display:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --sans:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --wordmark:"Space Grotesk",system-ui,-apple-system,sans-serif;
 }
 *{box-sizing:border-box}
 html{
   margin:0;padding:0;min-height:100%;
-  background:#F6F5FC !important;
-  color-scheme:light only;
+  background:#0A0F1E !important;
+  color-scheme:dark;
 }
 body{
   margin:0;padding:0;min-height:100vh;
-  background:#F6F5FC !important;
+  background:#0A0F1E !important;
   color:var(--ink);
   font-family:var(--sans);
   font-size:16px;
@@ -57,7 +69,7 @@ body{
 }
 .canvas{
   position:fixed;inset:0;z-index:-10;pointer-events:none;
-  background:#F6F5FC;
+  background:#0A0F1E;
 }
 #view{touch-action:pan-y;min-height:60vh}
 #view.swipe-left{animation:inLeft .22s cubic-bezier(.22,1,.36,1)}
@@ -65,30 +77,70 @@ body{
 @keyframes inLeft{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
 @keyframes inRight{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
 
+
+/* ---------- launch: the lockup fades up, holds, then hands off ---------- */
+#splash{
+  position:fixed;inset:0;z-index:300;background:#0A0F1E;
+  display:grid;place-items:center;transition:opacity .6s ease;
+}
+#splash.gone{opacity:0;pointer-events:none}
+.sp-wrap{position:relative;display:grid;place-items:center;width:min(345px,90vw)}
+.sp-word{
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--wordmark);font-weight:500;
+  font-size:clamp(19px,5.9vw,24px);letter-spacing:.30em;text-indent:.30em;line-height:1;
+  opacity:0;animation:spFadeIn .95s cubic-bezier(.22,1,.36,1) .25s forwards;
+}
+.sp-c{color:#EDF1F7}
+.sp-p{color:#00C9A7}
+.sp-vialmark{color:#00C9A7;height:1.12em;width:auto;margin:0 .26em 0 .02em;flex:none}
+@keyframes spFadeIn{
+  from{opacity:0;transform:translateY(8px) scale(.97);filter:blur(3px)}
+  to{opacity:1;transform:none;filter:blur(0)}
+}
+#splash.still .sp-word{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){
+  .sp-word{animation:none!important;opacity:1}
+}
+
 /* ---------- header with soft light wash ---------- */
-header{position:sticky;top:0;z-index:20;padding:22px 0 18px;isolation:isolate;overflow:hidden}
+header{position:sticky;top:0;z-index:20;padding:16px 0 18px;isolation:isolate;overflow:hidden}
 header::after{
   content:"";position:absolute;inset:0;z-index:-4;
-  background:#F6F5FC;
+  background:#0A0F1E;
 }
-header{box-shadow:0 14px 22px -16px rgba(31,27,54,.14)}
+header{box-shadow:0 14px 22px -16px rgba(0,0,0,.5)}
 .glow{
   position:absolute;inset:0;z-index:-3;pointer-events:none;opacity:.85;
   background:
-    radial-gradient(50% 70% at 8% 20%, rgba(123,110,246,.30), transparent 72%),
-    radial-gradient(46% 64% at 86% 12%, rgba(55,203,160,.26), transparent 72%),
-    radial-gradient(40% 60% at 55% 96%, rgba(255,159,90,.22), transparent 72%);
+    radial-gradient(54% 74% at 4% 16%, rgba(0,201,167,.20), transparent 72%),
+    radial-gradient(48% 66% at 90% 8%, rgba(122,92,255,.20), transparent 72%),
+    radial-gradient(44% 64% at 60% 98%, rgba(0,201,167,.10), transparent 72%);
+}
+.brandbar{display:flex;justify-content:center;padding-bottom:14px}
+.brand{
+  display:inline-flex;align-items:center;
+  font-family:var(--wordmark);
+  font-weight:500;
+  font-size:13px;letter-spacing:.30em;line-height:1;
+  text-indent:.30em;
+}
+.brand-ink{color:var(--ink)}
+.brand-teal{color:#00C9A7}
+.brand-vial{
+  color:#00C9A7;height:1.12em;width:auto;
+  margin:0 .26em 0 .02em;position:relative;top:.01em;flex:none;
 }
 .head-row{display:flex;align-items:center;gap:16px}
 .head-text{flex:1;min-width:0}
 .dow{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03em;line-height:1.1;margin:4px 0 0}
+h1{font-family:var(--display);font-size:clamp(24px,6.6vw,30px);font-weight:700;letter-spacing:-.02em;line-height:1.1;margin:4px 0 0}
 .sub{font-size:14px;color:var(--muted);margin-top:5px}
 
 /* ---------- signature: today's completion ring ---------- */
 .ring{position:relative;width:74px;height:74px;flex:none}
 .ring svg{transform:rotate(-90deg)}
-.ring-bg{fill:none;stroke:#EDEAFA;stroke-width:8}
+.ring-bg{fill:none;stroke:#22304A;stroke-width:8}
 .ring-fg{
   fill:none;stroke:url(#rg);stroke-width:8;stroke-linecap:round;
   stroke-dasharray:188.5;stroke-dashoffset:188.5;
@@ -113,7 +165,7 @@ h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03
 .card:hover{box-shadow:var(--shadow-md)}
 .card.rest{background:#FCFBFF;box-shadow:none}
 .card-top{display:flex;align-items:flex-start;gap:13px}
-.swatch{width:12px;height:12px;border-radius:50%;flex:none;margin-top:6px;box-shadow:0 0 0 4px rgba(123,110,246,.08)}
+.swatch{width:12px;height:12px;border-radius:50%;flex:none;margin-top:6px;box-shadow:0 0 0 4px rgba(0,201,167,.16)}
 .name{font-family:var(--display);font-size:19px;font-weight:600;letter-spacing:-.02em}
 .meta{font-size:13.5px;color:var(--muted);margin-top:3px}
 .meta b{font-family:var(--mono);font-weight:500;color:var(--ink)}
@@ -123,14 +175,14 @@ h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03
 .ribbon{display:flex;gap:4px;margin-top:16px;align-items:flex-end}
 .tick{
   flex:1 1 0;min-width:0;height:22px;border-radius:7px;
-  background:#F1EFFA;border:none;position:relative;
+  background:#1A2438;border:none;position:relative;
   transition:height .2s,background .2s;
 }
-.tick.on{background:var(--apricot-soft);box-shadow:inset 0 0 0 1.5px rgba(255,159,90,.45)}
-.tick.rest{background:#F4F2FC}
-.tick.taken{background:linear-gradient(160deg,#5FDCB8,#2FC095)}
-.tick.today{height:34px;box-shadow:inset 0 0 0 2px var(--iris)}
-.tick.today.taken{box-shadow:inset 0 0 0 2px var(--iris),0 4px 12px rgba(55,203,160,.35)}
+.tick.on{background:var(--apricot-soft);box-shadow:inset 0 0 0 1.5px rgba(139,114,255,.55)}
+.tick.rest{background:#182135}
+.tick.taken{background:linear-gradient(160deg,#2BE0BF,#00B394)}
+.tick.today{height:34px;box-shadow:inset 0 0 0 2px #FFFFFF}
+.tick.today.taken{box-shadow:inset 0 0 0 2px #FFFFFF,0 4px 12px rgba(0,201,167,.4)}
 .ribbon-label{
   font-family:var(--mono);font-size:11.5px;color:var(--muted);
   margin-top:11px;letter-spacing:.02em;
@@ -140,25 +192,25 @@ h1{font-family:var(--display);font-size:32px;font-weight:700;letter-spacing:-.03
 .slots{margin-top:14px;display:flex;flex-direction:column;gap:9px}
 .slot{
   display:flex;align-items:center;gap:13px;
-  background:var(--paper);border:1.5px solid transparent;
+  background:var(--raised);border:1.5px solid transparent;
   border-radius:16px;padding:13px 15px;min-height:56px;
   cursor:pointer;user-select:none;-webkit-user-select:none;
   touch-action:manipulation;
   transition:background .18s,border-color .18s,transform .12s;
 }
-.slot:hover{background:#F1EFFA}
+.slot:hover{background:#213050}
 .slot:active{transform:scale(.985)}
 .slot.taken{background:var(--mint-soft);border-color:rgba(55,203,160,.35)}
 .check{
   width:28px;height:28px;border-radius:50%;flex:none;
-  border:2px solid #DDD8F0;background:var(--card);
+  border:2px solid #2E3D59;background:var(--card);
   display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;
   transition:background .18s,border-color .18s;
 }
 .slot.taken .check{background:var(--mint);border-color:var(--mint)}
 .slot-time{font-family:var(--mono);font-size:14px;font-weight:500}
 .slot-dose{font-family:var(--mono);font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
-.slot.taken .slot-dose{color:#27A882}
+.slot.taken .slot-dose{color:#3FE0C2}
 
 /* ---------- section headings ---------- */
 .eyebrow{
@@ -180,11 +232,11 @@ button{font-family:inherit}
 .btn:hover{box-shadow:var(--shadow-md)}
 .btn:active{transform:scale(.98)}
 .btn.primary{
-  background:linear-gradient(135deg,#8C7CFF,#6C5CE7);
-  color:#fff;border-color:transparent;
-  box-shadow:0 6px 18px rgba(108,92,231,.32);
+  background:linear-gradient(135deg,#00D9B4,#00A98F);
+  color:#04201B;border-color:transparent;
+  box-shadow:0 6px 18px rgba(0,201,167,.28);
 }
-.btn.ghost{background:transparent;box-shadow:none;border-color:#E2DEF4;color:var(--muted)}
+.btn.ghost{background:transparent;box-shadow:none;border-color:#2A3A57;color:var(--muted)}
 .btn.ghost:hover{background:var(--card);color:var(--ink)}
 .btn.wide{width:100%}
 .btn.sm{padding:9px 14px;min-height:42px;font-size:13.5px;border-radius:12px}
@@ -208,7 +260,7 @@ button{font-family:inherit}
 /* ---------- forms ---------- */
 label{display:block;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:18px 0 8px}
 input,select,textarea{
-  width:100%;background:var(--paper);color:var(--ink);
+  width:100%;background:var(--raised);color:var(--ink);
   border:1.5px solid transparent;border-radius:14px;
   padding:13px 14px;font-size:16px;font-family:var(--sans);min-height:50px;
   appearance:none;-webkit-appearance:none;
@@ -223,23 +275,23 @@ input[type=number],input[type=time],input[type=date]{font-family:var(--mono)}
 .hint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.55}
 .seg{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}
 .seg button{
-  background:var(--paper);border:1.5px solid transparent;color:var(--muted);
+  background:var(--raised);border:1.5px solid transparent;color:var(--muted);
   border-radius:13px;padding:11px 15px;min-height:46px;font-size:14px;font-weight:600;
   cursor:pointer;touch-action:manipulation;transition:all .18s;
 }
-.seg button:hover{background:#F0EDFB}
-.seg button[aria-pressed=true]{background:var(--iris-soft);color:var(--iris);border-color:rgba(123,110,246,.4)}
-.seg button[data-swatch]{border:none;box-shadow:0 2px 6px rgba(31,27,54,.14)}
+.seg button:hover{background:#213050}
+.seg button[aria-pressed=true]{background:var(--iris-soft);color:var(--iris);border-color:rgba(0,201,167,.45)}
+.seg button[data-swatch]{border:none;box-shadow:0 2px 6px rgba(0,0,0,.4)}
 .seg button[data-swatch][disabled]{opacity:.2;box-shadow:none;cursor:not-allowed}
 .seg button[data-swatch][aria-pressed=true]{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--iris)}
 .dowpick{display:flex;gap:6px}
 .dowpick button{
   flex:1 1 0;min-width:0;padding:14px 0;min-height:52px;
-  background:var(--paper);border:1.5px solid transparent;color:var(--muted);
+  background:var(--raised);border:1.5px solid transparent;color:var(--muted);
   border-radius:14px;font-family:var(--sans);font-size:13.5px;font-weight:600;
   cursor:pointer;touch-action:manipulation;transition:all .18s;
 }
-.dowpick button:hover{background:#F0EDFB}
+.dowpick button:hover{background:#213050}
 .dowpick button:active{transform:scale(.94)}
 .dowpick button[aria-pressed=true]{
   background:var(--iris);color:#fff;border-color:var(--iris);
@@ -249,7 +301,7 @@ input[type=number],input[type=time],input[type=date]{font-family:var(--mono)}
 
 /* ---------- sheet ---------- */
 .scrim{
-  position:fixed;inset:0;background:rgba(31,27,54,.34);backdrop-filter:blur(3px);
+  position:fixed;inset:0;background:rgba(3,6,14,.66);backdrop-filter:blur(3px);
   z-index:60;display:flex;align-items:flex-end;justify-content:center;
   animation:fade .2s ease-out;
 }
@@ -259,13 +311,13 @@ input[type=number],input[type=time],input[type=date]{font-family:var(--mono)}
   border-radius:30px 30px 0 0;
   max-height:92vh;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
   padding:12px 20px calc(26px + env(safe-area-inset-bottom));
-  box-shadow:0 -12px 44px rgba(31,27,54,.18);
+  box-shadow:0 -12px 44px rgba(0,0,0,.5);
   animation:rise .28s cubic-bezier(.22,1,.36,1);
 }
 @keyframes rise{from{transform:translateY(28px)}to{transform:none}}
 .sheet::before{
   content:"";display:block;width:42px;height:5px;border-radius:99px;
-  background:#E4E0F3;margin:0 auto 16px;
+  background:#2B3A56;margin:0 auto 16px;
 }
 .sheet h2{font-family:var(--display);font-size:23px;font-weight:700;letter-spacing:-.02em;margin:0 0 6px}
 .sheet-actions{display:flex;gap:11px;margin-top:26px}
@@ -274,7 +326,7 @@ input[type=number],input[type=time],input[type=date]{font-family:var(--mono)}
 /* ---------- tab bar ---------- */
 nav{
   position:fixed;left:0;right:0;bottom:0;z-index:40;
-  background:rgba(255,255,255,.94);backdrop-filter:blur(18px) saturate(1.6);
+  background:rgba(13,19,34,.92);backdrop-filter:blur(18px) saturate(1.4);
   border-top:1px solid var(--line);
   padding:9px 10px calc(9px + env(safe-area-inset-bottom));
 }
@@ -288,18 +340,23 @@ nav{
 .tab[aria-selected=true]{color:var(--iris);background:var(--iris-soft)}
 
 /* ---------- misc ---------- */
+.syringe{display:block;width:100%;height:auto;margin-top:14px}
+.syringe-name{font-family:var(--display);font-weight:700}
+.syringe-read{font-family:var(--mono);font-size:12px;color:var(--muted);margin-top:2px;letter-spacing:.01em}
+.syringe-read b{color:var(--ink);font-weight:600}
+.syringe-hint{font-family:var(--mono);font-size:11.5px;color:var(--faint);margin-top:12px;line-height:1.5}
 .toast{
   position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));
   transform:translate(-50%,8px);z-index:70;pointer-events:none;
-  background:var(--ink);color:#fff;border-radius:999px;
+  background:#22304A;color:#EDF1F7;border-radius:999px;
   padding:11px 20px;font-size:13.5px;font-weight:600;
-  box-shadow:0 8px 26px rgba(31,27,54,.28);
+  box-shadow:0 8px 26px rgba(0,0,0,.45);
   opacity:0;transition:opacity .2s ease,transform .2s ease;
 }
 .toast.show{opacity:1;transform:translate(-50%,0)}
 .toast.bad{background:var(--blush)}
 .empty{
-  background:var(--card);border:1.5px dashed #DFDBF2;border-radius:22px;
+  background:var(--card);border:1.5px dashed #2B3A56;border-radius:22px;
   padding:34px 22px;text-align:center;color:var(--muted);
 }
 .empty p{margin:0 0 18px;font-size:14.5px;line-height:1.6}
@@ -310,15 +367,28 @@ nav{
 .log-entry .grow{font-size:15px;font-weight:600}
 .log-entry .meta{font-weight:400}
 .x{background:none;border:none;color:var(--faint);font-size:17px;cursor:pointer;padding:6px 8px;line-height:1;border-radius:9px}
-.x:hover{color:var(--blush);background:#FEF0F3}
+.x:hover{color:var(--blush);background:rgba(255,107,107,.14)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="canvas" aria-hidden="true"></div>
+<div id="splash" aria-hidden="true">
+  <div class="sp-wrap">
+    <div class="sp-word">
+      <span class="sp-c">CYCLE</span><span class="sp-p">P</span><svg class="sp-vialmark" viewBox="0 0 22 42" aria-hidden="true"><rect x="6.5" y="0" width="9" height="4.6" rx="1.8" fill="currentColor"/><rect x="8.6" y="4" width="4.8" height="6" rx="1" fill="currentColor"/><rect x="2.4" y="9.4" width="17.2" height="32" rx="5.4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.2 24.6h9.6v11.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8z" fill="currentColor"/></svg><span class="sp-p">LOT</span>
+    </div>
+  </div>
+</div>
+
 
 <header>
   <div class="glow" aria-hidden="true"></div>
+  <div class="wrap brandbar">
+    <span class="brand" aria-label="CyclePilot">
+      <span class="brand-ink">CYCLE</span><span class="brand-teal">P</span><svg class="brand-vial" viewBox="0 0 22 42" aria-hidden="true"><rect x="6.5" y="0" width="9" height="4.6" rx="1.8" fill="currentColor"/><rect x="8.6" y="4" width="4.8" height="6" rx="1" fill="currentColor"/><rect x="2.4" y="9.4" width="17.2" height="32" rx="5.4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M6.2 24.6h9.6v11.2a1.8 1.8 0 0 1-1.8 1.8H8a1.8 1.8 0 0 1-1.8-1.8z" fill="currentColor" opacity=".95"/><rect x="6.2" y="24.6" width="9.6" height="3.4" rx="1.2" fill="currentColor" opacity=".45"/></svg><span class="brand-teal">LOT</span>
+    </span>
+  </div>
   <div class="wrap head-row">
     <div class="head-text">
       <span class="dow" id="dow"></span>
@@ -329,8 +399,8 @@ nav{
       <svg viewBox="0 0 72 72" width="74" height="74" aria-hidden="true">
         <defs>
           <linearGradient id="rg" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#8C7CFF"/>
-            <stop offset="1" stop-color="#37CBA0"/>
+            <stop offset="0" stop-color="#00C9A7"/>
+            <stop offset="1" stop-color="#7A5CFF"/>
           </linearGradient>
         </defs>
         <circle class="ring-bg" cx="36" cy="36" r="30"/>
@@ -596,6 +666,23 @@ function openSyncSheet(){
   openSheet(box);
 }
 
+/* ============ installing to the home screen ============ */
+let installPrompt = null;
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+const isIOS = () => /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  installPrompt = e;                 // Chrome and Edge: we can trigger this ourselves
+  if (tab === "log") render();
+});
+window.addEventListener("appinstalled", () => { installPrompt = null; if (tab === "log") render(); });
+
+if ("serviceWorker" in navigator && /^https?:$/.test(location.protocol)){
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+
 /* ============ dates ============ */
 const DOW = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
@@ -692,11 +779,267 @@ function statusText(p, date){
   return schedText(p);
 }
 
+
+/* ============ syringe readout ============ */
+/* A 100-unit insulin syringe holds 1 mL, so units = mL x 100. Turning a mg or mcg
+   dose into units needs to know the vial strength and how much water was added. */
+function drawUnits(p){
+  const dose = parseFloat(p.dose);
+  if (!isFinite(dose) || dose <= 0) return null;
+  if (p.unit === "units") return { units: dose, ml: dose / 100 };
+  if (p.unit === "mL")    return { units: dose * 100, ml: dose };
+
+  const vial = parseFloat(p.vialAmount), water = parseFloat(p.vialWater);
+  if (!isFinite(vial) || vial <= 0 || !isFinite(water) || water <= 0) return null;
+  const doseIsIU = p.unit === "IU", vialIsIU = (p.vialUnit || "mg") === "IU";
+  if (doseIsIU !== vialIsIU) return null;               // can't convert IU against mg
+  const toMcg = (v, u) => u === "mg" ? v * 1000 : v;
+  const d = doseIsIU ? dose : toMcg(dose, p.unit);
+  const s = vialIsIU ? vial : toMcg(vial, p.vialUnit || "mg");
+  const ml = (d / s) * water;
+  return { units: ml * 100, ml };
+}
+
+const round2 = n => Math.round(n * 100) / 100;
+/* blend a hex toward white ("w") or black ("b") — used to shade the barrel lettering */
+function mixHex(hex, toward, amt){
+  const h = String(hex).replace("#", "");
+  if (h.length !== 6) return hex;
+  const target = toward === "w" ? 255 : 0;
+  const part = i => {
+    const c = parseInt(h.slice(i, i + 2), 16);
+    return Math.round(c + (target - c) * amt).toString(16).padStart(2, "0");
+  };
+  return `#${part(0)}${part(2)}${part(4)}`;
+}
+
+function syringeSVG(units, color, name, pid, labelUnits){
+  const id = "sy" + Math.random().toString(36).slice(2, 8);   // gradients need unique ids per instance
+  const X0 = 50, X1 = 268, SPAN = X1 - X0;
+  const clamped = Math.max(0, Math.min(100, units));
+  const fillW = SPAN * (clamped / 100);
+  const edge = X0 + fillW;
+  // where the plunger sits for a full dose — anchors the name so it stays put
+  const refUnits = Math.max(0, Math.min(100, labelUnits === undefined ? units : labelUnits));
+  const refEdge = X0 + SPAN * (refUnits / 100);
+
+  let ticks = "";
+  for (let i = 0; i <= 100; i += 5){
+    const x = X0 + SPAN * (i / 100), major = i % 10 === 0;
+    ticks += `<line x1="${round2(x)}" y1="11" x2="${round2(x)}" y2="${major ? 21 : 17}" stroke="${major ? "#9DB2D2" : "#63779A"}" stroke-width="${major ? 1.2 : .9}"/>`;
+  }
+  // The name sits in the clear part of the barrel, past the plunger, sized to fill it.
+  const printed = String(name || "").slice(0, 24);
+  const chars = Math.max(printed.length, 1);
+  const barrelL = X0 - 4, barrelR = X1 + 2;
+  const clear  = { l: Math.min(barrelR - 12, refEdge + 11), r: barrelR };
+  const liquid = { l: barrelL, r: Math.max(barrelL + 12, refEdge - 2) };
+  // first guess only — measured and corrected once it's in the DOM (see fitSyringeNames)
+  const fitFor = zone => Math.min(19, ((zone.r - zone.l) * 0.92) / (chars * 0.74));
+
+  // if the plunger has crowded the clear side out, fall back to the wider half
+  let zone = clear, size = fitFor(clear);
+  if (size < 9 && (liquid.r - liquid.l) > (clear.r - clear.l)){
+    zone = liquid; size = fitFor(liquid);
+  }
+  size = round2(Math.max(7, size));
+  const track = round2(size * 0.045);
+
+  // One parabola describes the cylinder for every syringe. The name is emitted as a
+  // plain centred <text>; fitSyringeNames then places each glyph along that curve,
+  // so nothing depends on how a browser handles text bound to a path.
+  const sag = 4.5;
+  const baseMid = round2(22 + size * 0.34);
+  const arcCx = round2((barrelL + barrelR) / 2);
+  const arcHalf = round2((barrelR - barrelL) / 2);
+  const zoneMid = (zone.l + zone.r) / 2;
+
+  let labels = "";
+  for (let i = 0; i <= 100; i += 20){
+    const x = X0 + SPAN * (i / 100);
+    labels += `<text x="${round2(x)}" y="52" text-anchor="middle" font-size="9" fill="#7D8FA8" font-family="ui-monospace,monospace">${i}</text>`;
+  }
+
+  return `<svg class="syringe" data-pid="${pid || ""}" data-span="${SPAN}" data-x0="${X0}" viewBox="0 0 320 60" role="img" aria-label="${esc(name || "Syringe")} drawn to ${Math.round(units)} of 100 units">
+  <defs>
+    <linearGradient id="${id}barrel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#33445F"/><stop offset=".26" stop-color="#2C3B54"/>
+      <stop offset=".64" stop-color="#212D45"/><stop offset="1" stop-color="#18223A"/>
+    </linearGradient>
+    <linearGradient id="${id}round" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity=".55"/>
+      <stop offset=".36" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset=".7" stop-color="#000000" stop-opacity=".05"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".28"/>
+    </linearGradient>
+    <linearGradient id="${id}steel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7E92AE"/><stop offset=".34" stop-color="#D8E4F2"/>
+      <stop offset=".62" stop-color="#7387A4"/><stop offset="1" stop-color="#4E6183"/>
+    </linearGradient>
+    <linearGradient id="${id}ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="${mixHex(color, "w", .5)}"/>
+      <stop offset=".36" stop-color="${mixHex(color, "w", .08)}"/>
+      <stop offset=".7" stop-color="${mixHex(color, "b", .06)}"/>
+      <stop offset="1" stop-color="${mixHex(color, "b", .34)}"/>
+    </linearGradient>
+    <linearGradient id="${id}rod" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#445675"/><stop offset=".4" stop-color="#6C82A6"/>
+      <stop offset=".72" stop-color="#354663"/><stop offset="1" stop-color="#2A3852"/>
+    </linearGradient>
+    <filter id="${id}drop" x="-8%" y="-60%" width="116%" height="240%">
+      <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#000000" flood-opacity=".45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#${id}drop)">
+    <path d="M3 21.5 L11 20.7 L31 20.7 L31 23.3 L11 23.3 Z" fill="url(#${id}steel)"/>
+    <path d="M31 19.6 L42 17.4 L42 26.6 L31 24.4 Z" fill="url(#${id}steel)"/>
+    <rect x="${X0 - 8}" y="8" width="${SPAN + 16}" height="28" rx="6" fill="url(#${id}barrel)"/>
+  </g>
+
+  <clipPath id="${id}clip"><rect x="${X0 - 8}" y="8" width="${SPAN + 16}" height="28" rx="6"/></clipPath>
+  <g clip-path="url(#${id}clip)">
+    <rect class="syr-fill" x="${X0 - 8}" y="8" width="${fillW > 0 ? round2(fillW + 8) : 0}" height="28" fill="${color}" opacity=".62"/>
+    <rect class="syr-fill" x="${X0 - 8}" y="8" width="${fillW > 0 ? round2(fillW + 8) : 0}" height="28" fill="url(#${id}round)" opacity=".45"/>
+    <rect class="syr-rod" x="${round2(edge + 4)}" y="17" width="${round2(304 - edge)}" height="10" rx="2" fill="url(#${id}rod)"/>
+    <rect class="syr-rod" x="${round2(edge + 4)}" y="19.6" width="${round2(304 - edge)}" height="1.6" fill="#FFFFFF" opacity=".26"/>
+    <rect x="${X0 - 8}" y="8" width="${SPAN + 16}" height="28" fill="url(#${id}round)" opacity=".3"/>
+    <rect x="${X0 - 6}" y="11" width="${SPAN + 12}" height="3" rx="1.5" fill="#FFFFFF" opacity=".22"/>
+  </g>
+  <rect x="${X0 - 8}" y="8" width="${SPAN + 16}" height="28" rx="6" fill="none" stroke="#4A5D80" stroke-width="1.1"/>
+  <path d="M${X0 - 4} 8.6 H${X1 + 4}" stroke="#93A9CC" stroke-width="1.4" stroke-linecap="round" opacity=".6"/>
+  ${ticks}${labels}
+
+  <g>
+    <rect class="syr-stop" x="${round2(edge)}" y="9" width="8" height="26" rx="2.6" fill="${color}"/>
+    <rect class="syr-stop" x="${round2(edge)}" y="9" width="8" height="26" rx="2.6" fill="url(#${id}round)"/>
+    <rect class="syr-stop-hl" x="${round2(edge + 2.6)}" y="9" width="1.4" height="26" fill="#FFFFFF" opacity=".5"/>
+    <rect class="syr-rod2" x="${round2(edge + 8)}" y="17" width="${round2(296 - edge)}" height="10" rx="2" fill="url(#${id}rod)"/>
+    <rect class="syr-rod2" x="${round2(edge + 8)}" y="19.6" width="${round2(296 - edge)}" height="1.6" fill="#FFFFFF" opacity=".28"/>
+  </g>
+  <g filter="url(#${id}drop)">
+    <rect x="280" y="3" width="10" height="38" rx="3.5" fill="url(#${id}rod)"/>
+    <rect x="300" y="6" width="9" height="32" rx="3.5" fill="url(#${id}rod)"/>
+    <rect x="302.4" y="8.5" width="2" height="27" fill="#FFFFFF" opacity=".22"/>
+  </g>
+  <g clip-path="url(#${id}clip)">
+    <text class="syringe-name" x="${round2(zoneMid)}" y="${baseMid}" text-anchor="middle"
+      font-size="${round2(size)}" letter-spacing="${track}"
+      fill="url(#${id}ink)" opacity=".5"
+      data-max="${round2((zone.r - zone.l) * 0.94)}" data-mid="${round2(zoneMid)}"
+      data-cx="${arcCx}" data-half="${arcHalf}" data-sag="${sag}" data-base="${baseMid}"
+      data-l="${barrelL}" data-r="${barrelR}">${esc(printed)}</text>
+  </g>
+</svg>`;
+}
+
+/* An estimate can't know the real glyph widths, so measure once rendered and
+   scale down anything that would overrun its path and lose the last letter. */
+function fitSyringeNames(){
+  document.querySelectorAll("svg.syringe .syringe-name").forEach(node => {
+    const d = node.dataset;
+    if (!node.getComputedTextLength || !d.max) return;
+    const letters = node.textContent;
+    const max = +d.max, mid = +d.mid, cx = +d.cx, half = +d.half, sag = +d.sag, base = +d.base;
+
+    // measure it straight and centred first
+    node.setAttribute("text-anchor", "middle");
+    node.setAttribute("x", mid);
+    node.setAttribute("y", base);
+    node.removeAttribute("rotate");
+
+    let size = parseFloat(node.getAttribute("font-size"));
+    let total = node.getComputedTextLength();
+    let guard = 0;
+    while (total > max && size > 6 && guard++ < 12){
+      size = round2(size * (max / total) * 0.97);
+      node.setAttribute("font-size", size);
+      node.setAttribute("letter-spacing", round2(size * 0.045));
+      total = node.getComputedTextLength();
+    }
+
+    // then place every glyph on the cylinder by hand: own x, own y, own tilt
+    const yAt = x => base - sag * Math.pow((x - cx) / half, 2);
+    const tiltAt = x => Math.atan(-2 * sag * (x - cx) / (half * half)) * 180 / Math.PI;
+    const left = Math.max(+d.l + 1, Math.min(mid - total / 2, +d.r - total - 1));
+    const xs = [], ys = [], rot = [];
+    for (let i = 0; i < letters.length; i++){
+      let before, wide;
+      try { before = i ? node.getSubStringLength(0, i) : 0; } catch(e){ before = total * (i / letters.length); }
+      try { wide = node.getSubStringLength(i, 1); } catch(e){ wide = total / letters.length; }
+      const x = left + before, centre = x + wide / 2;
+      xs.push(round2(x)); ys.push(round2(yAt(centre))); rot.push(round2(tiltAt(centre)));
+    }
+    node.setAttribute("text-anchor", "start");
+    node.setAttribute("x", xs.join(" "));
+    node.setAttribute("y", ys.join(" "));
+    node.setAttribute("rotate", rot.join(" "));
+  });
+}
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitSyringeNames);
+
+/* every dose scheduled for today is logged */
+function doneForToday(p){
+  const day = today();
+  if (!p.times || !p.times.length || !isDue(p, day)) return false;
+  return p.times.every((_, i) => findLog(p.id, day, i));
+}
+
+function syringeBlock(p){
+  const d = drawUnits(p);
+  if (!d){
+    return `<div class="syringe-hint">Add the vial strength and mixing volume to see this as syringe units.</div>`;
+  }
+  const given = doneForToday(p);
+  const over = d.units > 100;
+  return `${syringeSVG(given ? 0 : d.units, p.color, p.name, p.id, d.units)}
+    <div class="syringe-read">${given
+      ? `Given today · <b>${round2(d.units)} units</b> · ${round2(d.ml)} mL`
+      : `Draw to <b>${round2(d.units)} units</b> · ${round2(d.ml)} mL${
+          over ? ` · over one 100 unit syringe (${round2(d.units / 100)} syringes)` : ""}`}</div>`;
+}
+
+/* Slide the plunger home when the last dose of the day is checked off, and draw
+   it back up if it's unchecked. The card has already re-rendered in its final
+   state, so this starts from the opposite end and animates back to zero. */
+function animatePlunger(pid, units, direction){
+  const svg = document.querySelector(`svg.syringe[data-pid="${pid}"]`);
+  if (!svg || !units) return;
+  const span = parseFloat(svg.dataset.span) || 218;
+  const shift = span * Math.min(100, units) / 100;
+  const X0 = parseFloat(svg.dataset.x0) || 50;
+  const emptying = direction === "in";
+  const pick = sel => svg.querySelectorAll(sel);
+
+  const paint = e => {                       // e: 0 = start of the animation, 1 = settled
+    const at = emptying ? 1 - e : e;         // how far the plunger is still drawn out
+    const fillW = shift * at, edge = X0 + fillW;
+    pick(".syr-fill").forEach(r => r.setAttribute("width", fillW > 0 ? round2(fillW + 8) : 0));
+    pick(".syr-stop").forEach(r => r.setAttribute("x", round2(edge)));
+    pick(".syr-stop-hl").forEach(r => r.setAttribute("x", round2(edge + 2.6)));
+    pick(".syr-rod").forEach(r => { r.setAttribute("x", round2(edge + 4)); r.setAttribute("width", round2(Math.max(0, 304 - edge))); });
+    pick(".syr-rod2").forEach(r => { r.setAttribute("x", round2(edge + 8)); r.setAttribute("width", round2(Math.max(0, 296 - edge))); });
+  };
+  const settle = () => paint(1);
+
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){ settle(); return; }
+
+  paint(0);
+  const started = performance.now(), ms = 620;
+  const ease = t => 1 - Math.pow(1 - t, 3);
+  requestAnimationFrame(function step(now){
+    const t = Math.min(1, (now - started) / ms);
+    paint(ease(t));
+    if (t < 1) requestAnimationFrame(step); else settle();
+  });
+}
+
 /* ============ logs ============ */
 const slotKey = (pid, date, slot) => `${pid}|${date}|${slot}`;
 function findLog(pid, date, slot){ return state.logs.find(l => l.key === slotKey(pid, date, slot)); }
 function tookAny(pid, date){ return state.logs.some(l => l.pid === pid && l.date === date); }
 function toggleDose(p, date, slot){
+  const wasDone = doneForToday(p);
   const existing = findLog(p.id, date, slot);
   if (existing){
     tomb(existing.id);
@@ -709,6 +1052,12 @@ function toggleDose(p, date, slot){
     }));
   }
   saveState(); render();
+
+  if (date === today()){
+    const nowDone = doneForToday(p);
+    const dose = drawUnits(p);
+    if (dose && nowDone !== wasDone) animatePlunger(p.id, dose.units, nowDone ? "in" : "out");
+  }
 }
 
 /* ============ rendering ============ */
@@ -783,6 +1132,7 @@ function peptideCard(p){
       </div>
     </div>
     ${ribbon(p)}
+    ${syringeBlock(p)}
     <div class="slots"></div>`;
   const slots = card.querySelector(".slots");
   if (due){
@@ -885,6 +1235,7 @@ function renderPeptides(){
           ${p.notes ? `<div class="meta" style="color:var(--ink);margin-top:6px">${esc(p.notes)}</div>` : ""}
         </div>
       </div>
+      ${syringeBlock(p)}
       <div class="row" style="margin-top:14px;flex-wrap:wrap">
         <button class="btn sm" data-a="edit">Edit</button>
         <button class="btn sm" data-a="copy">Copy</button>
@@ -948,7 +1299,35 @@ function renderLog(){
   renderDataCard();
 }
 
+function renderInstallCard(){
+  if (isStandalone()) return;
+  view.appendChild(el(`<div class="eyebrow">Home screen</div>`));
+  if (installPrompt){
+    const card = el(`<div class="card">
+      <div class="name" style="font-size:16px">Install the app</div>
+      <div class="meta">Runs full screen with its own icon, and opens even without a connection.</div>
+      <div class="row" style="margin-top:14px"><button class="btn sm" data-a="install">Install</button></div>
+    </div>`);
+    card.querySelector('[data-a=install]').onclick = async () => {
+      const prompt = installPrompt;
+      installPrompt = null;
+      prompt.prompt();
+      await prompt.userChoice.catch(() => {});
+      render();
+    };
+    view.appendChild(card);
+    return;
+  }
+  view.appendChild(el(`<div class="card">
+    <div class="name" style="font-size:16px">Add to your home screen</div>
+    <div class="meta">${isIOS()
+      ? "Tap the share button in Safari, scroll to Add to Home Screen, then Add. It opens full screen with its own icon and works without a connection."
+      : "Use your browser menu and choose Install app or Add to Home screen. It opens full screen with its own icon and works without a connection."}</div>
+  </div>`));
+}
+
 function renderDataCard(){
+  renderInstallCard();
   view.appendChild(el(`<div class="eyebrow">Your data</div>`));
   const card = el(`<div class="card">
     <div class="meta" id="save-status">${esc(saveStatusText())}</div>
@@ -975,10 +1354,10 @@ function renderDataCard(){
 }
 
 function backupData(){
-  const payload = JSON.stringify({ app:"peptide-tracker", version:1, savedAt:new Date().toISOString(), ...state }, null, 2);
+  const payload = JSON.stringify({ app:"cyclepilot", version:1, savedAt:new Date().toISOString(), ...state }, null, 2);
   const url = URL.createObjectURL(new Blob([payload], { type:"application/json" }));
   const a = document.createElement("a");
-  a.href = url; a.download = `peptide-backup-${today()}.json`;
+  a.href = url; a.download = `cyclepilot-backup-${today()}.json`;
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   toast("Backup saved");
@@ -1029,7 +1408,7 @@ function exportCSV(){
   const csv = rows.map(r => r.map(v => `"${String(v == null ? "" : v).replace(/"/g,'""')}"`).join(",")).join("\n");
   const url = URL.createObjectURL(new Blob([csv], {type:"text/csv"}));
   const a = document.createElement("a");
-  a.href = url; a.download = `peptide-log-${today()}.csv`; a.click();
+  a.href = url; a.download = `cyclepilot-log-${today()}.csv`; a.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
@@ -1054,7 +1433,7 @@ function buildICS(opts){
   const lines = [
     "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Peptide Tracker//Protocol//EN",
     "CALSCALE:GREGORIAN","METHOD:PUBLISH",
-    "X-WR-CALNAME:Peptide protocol","X-WR-TIMEZONE:local"
+    "X-WR-CALNAME:CyclePilot","X-WR-TIMEZONE:local"
   ];
   const stamp = stampUTC();
   const limit = addDays(today(), opts.days);
@@ -1133,7 +1512,7 @@ function buildICS(opts){
 }
 
 async function deliverICS(text, mode){
-  const filename = `peptide-protocol-${today()}.ics`;
+  const filename = `cyclepilot-protocol-${today()}.ics`;
   const blob = new Blob([text], { type:"text/calendar;charset=utf-8" });
 
   if (mode === "apple"){
@@ -1141,7 +1520,7 @@ async function deliverICS(text, mode){
     try {
       const file = new File([blob], filename, { type:"text/calendar" });
       if (navigator.canShare && navigator.canShare({ files:[file] })){
-        await navigator.share({ files:[file], title:"Peptide protocol" });
+        await navigator.share({ files:[file], title:"CyclePilot protocol" });
         return "shared";
       }
     } catch(err){
@@ -1295,7 +1674,7 @@ function confirmSheet(title, body, onYes, yesLabel = "Delete", noLabel = "Keep i
   openSheet(box);
 }
 
-const PALETTE = ["#7B6EF6","#37CBA0","#FF9F5A","#5AB9F5","#F2708F","#B98CFF","#4FD1C5","#FFC857","#8FD14F","#E86FD4"];
+const PALETTE = ["#00B394","#7A5CFF","#F2994A","#3B9AE1","#E8557F","#00A3C4","#9B6BF2","#EDB935","#5FBF6B","#D9599F"];
 
 /* Colors identify a peptide, so two ACTIVE schedules can't share one —
    unless they're the same peptide (matching name) on different schedules. */
@@ -1328,6 +1707,7 @@ function openPeptideForm(source, isCopy){
   const existing = isCopy ? null : source;
   const p = source ? JSON.parse(JSON.stringify(source)) : {
     id: uid(), name:"", dose:"", unit:"mg", route:"", notes:"",
+    vialAmount:"", vialUnit:"mg", vialWater:"",
     color: PALETTE[state.peptides.length % PALETTE.length],
     times:["08:00"], start: today(), end:"", endMode:"none", endWeeks:8, active:true,
     sched:{ type:"interval", every:1, days:[1,2,3,4,5], on:5, off:2, weeksOn:8, weeksOff:4 }
@@ -1343,6 +1723,9 @@ function openPeptideForm(source, isCopy){
   p.sched = Object.assign({ type:"interval", every:1, days:[1,2,3,4,5], on:5, off:2, weeksOn:8, weeksOff:4 }, p.sched);
   if (!p.endMode) p.endMode = p.end ? "date" : "none";
   if (!p.endWeeks) p.endWeeks = 8;
+  if (p.vialUnit === undefined) p.vialUnit = "mg";
+  if (p.vialAmount === undefined) p.vialAmount = "";
+  if (p.vialWater === undefined) p.vialWater = "";
 
   const heading = existing ? "Edit peptide" : isCopy ? "Copy this schedule" : "New peptide";
   const cta = existing ? "Save changes" : "Add peptide";
@@ -1357,6 +1740,15 @@ function openPeptideForm(source, isCopy){
       <div><label for="f-unit">Unit</label>
         <select id="f-unit">${["mcg","mg","IU","mL","units"].map(u => `<option${u === p.unit ? " selected" : ""}>${u}</option>`).join("")}</select></div>
     </div>
+
+    <label>Vial strength and mixing</label>
+    <div class="field-row">
+      <div><input id="f-vial" inputmode="decimal" placeholder="10" value="${esc(p.vialAmount)}" aria-label="Vial strength"></div>
+      <div><select id="f-vialunit" aria-label="Vial unit">${["mg","mcg","IU"].map(u => `<option${u === (p.vialUnit || "mg") ? " selected" : ""}>${u}</option>`).join("")}</select></div>
+      <div><input id="f-water" inputmode="decimal" placeholder="2 mL" value="${esc(p.vialWater)}" aria-label="Bacteriostatic water in mL"></div>
+    </div>
+    <div class="hint">What's in the vial and how many mL of bacteriostatic water you added. This is what converts your dose into syringe units.</div>
+    <div id="f-syringe" style="margin-top:6px"></div>
 
     <label for="f-route">Route or site (optional)</label>
     <input id="f-route" placeholder="e.g. subcutaneous, abdomen" value="${esc(p.route)}">
@@ -1399,6 +1791,34 @@ function openPeptideForm(source, isCopy){
       <button class="btn primary" data-a="save">${cta}</button>
     </div>
   </div>`);
+
+  // live syringe preview as the numbers are typed
+  const syringeBox = form.querySelector("#f-syringe");
+  function drawSyringe(){
+    const probe = {
+      dose: form.querySelector("#f-dose").value,
+      unit: form.querySelector("#f-unit").value,
+      vialAmount: form.querySelector("#f-vial").value,
+      vialUnit: form.querySelector("#f-vialunit").value,
+      vialWater: form.querySelector("#f-water").value,
+      color: p.color,
+      name: form.querySelector("#f-name").value
+    };
+    const d = drawUnits(probe);
+    setTimeout(fitSyringeNames, 0);
+    syringeBox.innerHTML = d
+      ? syringeBlock(probe)
+      : `<div class="syringe-hint">${
+          probe.unit === "IU" || probe.vialUnit === "IU"
+            ? "For an IU dose the vial has to be measured in IU too."
+            : "Fill in the dose, vial strength, and water to preview the draw."}</div>`;
+  }
+  ["#f-name","#f-dose","#f-unit","#f-vial","#f-vialunit","#f-water"].forEach(sel => {
+    const node = form.querySelector(sel);
+    node.addEventListener("input", drawSyringe);
+    node.addEventListener("change", drawSyringe);
+  });
+  setTimeout(drawSyringe, 0);
 
   const timesBox = form.querySelector("#f-times");
   function drawTimes(){
@@ -1531,6 +1951,7 @@ function openPeptideForm(source, isCopy){
       if (b.disabled) return;
       p.color = b.dataset.c;
       colorBox.querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x.dataset.c === p.color));
+      drawSyringe();
     });
     const takenCount = PALETTE.filter(c => colorTaken(c, name, p.id)).length;
     form.querySelector("#f-colornote").textContent = takenCount
@@ -1546,6 +1967,9 @@ function openPeptideForm(source, isCopy){
     p.dose = form.querySelector("#f-dose").value.trim();
     p.unit = form.querySelector("#f-unit").value;
     p.route = form.querySelector("#f-route").value.trim();
+    p.vialAmount = form.querySelector("#f-vial").value.trim();
+    p.vialUnit = form.querySelector("#f-vialunit").value;
+    p.vialWater = form.querySelector("#f-water").value.trim();
     p.notes = form.querySelector("#f-notes").value.trim();
     p.start = form.querySelector("#f-start").value || today();
     if (p.endMode === "weeks") p.end = endFromWeeks();
@@ -1621,6 +2045,7 @@ function render(dir){
   else if (tab === "plan") renderPlan();
   else if (tab === "peptides") renderPeptides();
   else renderLog();
+  fitSyringeNames();
   view.classList.remove("swipe-left","swipe-right");
   if (dir && !reducedMotion()){
     void view.offsetWidth;                    // restart the animation
@@ -1660,6 +2085,24 @@ document.addEventListener("keydown", e => {
   const i = TABS.indexOf(tab) + (e.key === "ArrowRight" ? 1 : -1);
   if (i >= 0 && i < TABS.length) goTab(TABS[i]);
 });
+
+/* the launch animation: vial tips, spills, and the spill becomes the wordmark */
+(function launchSequence(){
+  const el = document.getElementById("splash");
+  if (!el) return;
+  const finish = () => {
+    if (el.classList.contains("gone")) return;
+    el.classList.add("gone");
+    setTimeout(() => el.remove(), 600);
+  };
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    el.classList.add("still");
+    setTimeout(finish, 900);
+    return;
+  }
+  const timer = setTimeout(finish, 3950);
+  el.addEventListener("click", () => { clearTimeout(timer); finish(); });   // tap to skip
+})();
 
 (async function init(){
   loadSyncCfg();
